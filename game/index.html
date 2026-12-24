@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwind Atlas — an open-world courier adventure</title>
+<meta name="description" content="Cross a painted open world on foot, by cart and by sail: deliver parcels, light the beacons, redraw the Saltwind Atlas.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 30%,#17334d,#0b1622 55%,#050b13)}
+#stage{position:relative;line-height:0}
+canvas{display:block;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,225,170,.18);background:#79a7c4;cursor:crosshair}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#fallback{color:#f3e5c3;font:16px/1.5 Georgia,serif;max-width:560px;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="Saltwind Atlas open-world game canvas. Use W A S D or arrow keys to walk, E to talk and interact, M for the map."></canvas>
+  <p class="sr" id="status" role="status" aria-live="polite">Saltwind Atlas is loading.</p>
+  <noscript><p id="fallback">Saltwind Atlas needs JavaScript: it is a painted open world you cross on foot,
+  by pony cart and by sail, delivering parcels and lighting beacons from Port Saffron to the snow ridge.</p></noscript>
+</div>
+<script>
+  (function(){
+    var c=document.getElementById('game');
+    function fit(){
+      var s=Math.min(window.innerWidth/1280,window.innerHeight/800);
+      c.style.width=Math.floor(1280*s)+'px'; c.style.height=Math.floor(800*s)+'px';
+    }
+    window.addEventListener('resize',fit); fit();
+    c.addEventListener('pointerdown',function(){c.focus();});
+  })();
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
